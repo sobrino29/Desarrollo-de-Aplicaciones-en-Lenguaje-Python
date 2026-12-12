@@ -1,6 +1,6 @@
 import pytest
-from la_baraja.baraja import Carta, Mazo
-
+from la_baraja.carta import Carta
+from la_baraja.mazo import Mazo
 
 def test_str_de_carta():
     assert str(Carta(5, 'oros')) == '5 de oros'
@@ -28,9 +28,9 @@ def test_valor_fuera_de_rango():
     with pytest.raises(ValueError):
         Carta(13, 'oros')
 
-
+###### a partir de ahi no funciona el test#########
 def test_mazo_nuevo_tiene_48_cartas():
-    assert len(Mazo()) == 48
+    assert len(Mazo("baraja española")) == 48
 
 
 def test_robar_quita_una_carta():
