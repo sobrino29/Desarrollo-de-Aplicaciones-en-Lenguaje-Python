@@ -1,0 +1,15 @@
+david;1234
+antonio;12345
+yolanda;123
+adrian;123
+harry;1234
+zelda;123
+charmander;1234
+bulbasaur;123
+caterpie;123
+buterfree;1234
+ditto;123
+charizard;123
+pidgey;1234
+pikachu;123
+cocha;123
