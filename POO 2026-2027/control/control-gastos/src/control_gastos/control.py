@@ -48,7 +48,17 @@ class ControlGastos:
         return gastos_acumulados
 
     # TODO 4: property de solo lectura 'restante' (presupuesto - total_gastado)
+    @property
+    def restante(self) -> float:
+        # Desde otros métodos o propiedades para consultar el presupuesto mediante el getter.
+        resultado = self.presupuesto - self.total_gastado
+        return resultado
     
-    
-
     # TODO 5: property de solo lectura 'excedido' (True si restante < 0)
+    @property
+    def excedido(self) -> bool:
+        if self.restante < 0:
+            excedido = True
+        else:
+            excedido = False
+        return excedido
