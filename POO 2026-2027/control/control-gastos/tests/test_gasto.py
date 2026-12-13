@@ -1,0 +1,56 @@
+import pytest
+
+from control_gastos.gasto import Gasto
+
+
+def test_gasto_se_crea_con_sus_datos():
+    gasto = Gasto("Café", 1.5, "comida")
+
+    assert gasto.concepto == "Café"
+    assert gasto.cantidad == 1.5
+    assert gasto.categoria == "comida"
+
+
+def test_categoria_por_defecto_es_otros():
+    assert Gasto("Regalo", 20).categoria == "otros"
+
+
+def test_concepto_elimina_espacios_exteriores():
+    assert Gasto("  Café  ", 1.5).concepto == "Café"
+
+
+@pytest.mark.parametrize("concepto", ["", "   ", 25, None])
+def test_concepto_no_valido(concepto):
+    with pytest.raises(ValueError):
+        Gasto(concepto, 10)
+
+
+@pytest.mark.parametrize("cantidad", [0, -5, "diez", None, True])
+def test_cantidad_no_valida(cantidad):
+    with pytest.raises(ValueError):
+        Gasto("Café", cantidad)
+
+
+def test_categoria_se_normaliza():
+    assert Gasto("Café", 1.5, "  COMIDA ").categoria == "comida"
+
+
+def test_categoria_desconocida_se_rechaza():
+    with pytest.raises(ValueError):
+        Gasto("Café", 1.5, "banana")
+
+
+def test_validacion_tambien_al_modificar():
+    gasto = Gasto("Café", 1.5)
+
+    with pytest.raises(ValueError):
+        gasto.cantidad = -3
+
+# Test añadido, que un gasto con cantidad 0.01 sí se acepte (caso límite)
+def test_gasto_con_cero_cero_uno():
+    
+    # Creo el objeto gasto con las propiedades
+    gasto = Gasto("Cafe", 0.01)
+    
+    # Compruebas mediante assert que la propiedad cantidad almacena ese valor
+    assert gasto.cantidad == 0.01
