@@ -54,3 +54,29 @@ def test_gasto_con_cero_cero_uno():
     
     # Compruebas mediante assert que la propiedad cantidad almacena ese valor
     assert gasto.cantidad == 0.01
+
+# Paso 1. Los tests
+def test_str_es_legible():
+    assert str(Gasto("Café", 1.5, "comida")) == "Café: 1.50 € (comida)"
+
+
+def test_repr_es_tecnico():
+    assert repr(Gasto("Café", 1.5, "comida")) == "Gasto('Café', 1.5, 'comida')"
+
+
+def test_gastos_con_mismos_datos_son_iguales():
+    assert Gasto("Café", 1.5, "comida") == Gasto("Café", 1.5, "comida")
+
+
+def test_gastos_con_distinta_cantidad_no_son_iguales():
+    assert Gasto("Café", 1.5, "comida") != Gasto("Café", 2, "comida")
+
+
+def test_gastos_iguales_no_se_duplican_en_un_set():
+    assert len({Gasto("Café", 1.5, "comida"), Gasto("Café", 1.5, "comida")}) == 1
+
+
+def test_gastos_se_ordenan_por_cantidad():
+    gastos = [Gasto("A", 30), Gasto("B", 5), Gasto("C", 12)]
+
+    assert [g.concepto for g in sorted(gastos)] == ["B", "C", "A"]

@@ -194,7 +194,52 @@ print(max([Gasto("A", 3), Gasto("B", 9)]))
 ### 🧠 Para pensar
 
 - Quita `__hash__` y ejecuta los tests. ¿Cuál falla y con qué error?
+
+## Ejecución de pruebas
+
+Para comprobar el correcto funcionamiento de la clase `Gasto`, se ejecutan los tests en powershell:
+
+```powershell
+uv run pytest -k test_gasto.py
+```
+### Resultado
+
+Todos los tests de test_gasto.py se han ejecutado correctamente:
+
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.14.0rc3, pytest-9.2.0, pluggy-1.7.0
+rootdir: ...\control
+collected 22 items
+
+============================== 22 passed in 0.18s =============================
+```
+**Resultado final: 22 tests superados, sin errores.**
+
+## Ejecución de pruebas sin __hash__
+
+Para comprobar qué es lo que pasa cuando pones dos objectos café idénticos, se ejecuta los test en powershell:
+
+```text
+===================== FAILURES test_gastos_iguales_no_se_duplican_en_un_set ======================================
+  def test_gastos_iguales_no_se_duplican_en_un_set():
+>       assert len({Gasto("Café", 1.5, "comida"), Gasto("Café", 1.5, "comida")}) == 1
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cannot use 'control_gastos.gasto.Gasto' as a set element (unhashable type: 'Gasto')
+
+test_gasto.py:76: TypeError
+==================================================== short test summary info ======================================
+FAILED test_gasto.py::test_gastos_iguales_no_se_duplican_en_un_set - TypeError: cannot use 'control_gastos.gasto.Gasto' as a set element (unhashable type: 'Gasto')
+=============================== 1 failed, 21 passed in 0.25s ======================================================
+(control-gastos) PS C:\Users\AntonioSS\Desktop\Curso de Especializacion en Python\python\POO 2026-2027\control\control-gastos\tests> 
+```
+
+**Ha fallado porque en python para poder settear un objeto tiene que ser hashable. Por lo tanto, los métodos mágicos __hash__ y __eq__ se utilizan para gestionar los elementos y evitar duplicados.**
+
+
 - Dos cafés idénticos del mismo día son «iguales» según nuestro diseño. ¿Es razonable? ¿Qué campo añadirías para distinguirlos?
+
+**El campo o la propiedad timestamp**
 
 ---
 

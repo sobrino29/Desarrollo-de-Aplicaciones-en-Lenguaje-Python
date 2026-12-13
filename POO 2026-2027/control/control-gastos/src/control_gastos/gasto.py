@@ -65,4 +65,27 @@ class Gasto:
 
         # Lo convierte en minusculas y quita los espacios
         self._categoria = nuevo_categoria.strip().lower()
+
+#################################################### MÉTODOS MÁGICOS #########################################################
+# Paso 2. El código
+    def __str__(self) -> str:
+        return f"{self.concepto}: {self.cantidad:.2f} € ({self.categoria})"
+
+    def __repr__(self) -> str:
+        return f"Gasto({self.concepto!r}, {self.cantidad!r}, {self.categoria!r})"
     
+#################################################### AHORA TÚ, CON LO VISTO EN MI PLAYLIST ##################################
+# __eq__: dos gastos son iguales si coinciden concepto, cantidad y categoría. Recuerda NotImplemented si otro no es un Gasto.
+    def __eq__(self, otra):
+        if not isinstance(otra, Gasto):
+            return NotImplemented
+        return (self.concepto, self.cantidad, self.categoria) == (otra.concepto, otra.cantidad, otra.categoria)
+
+# __hash__: usa los mismos tres campos que __eq__.
+    def __hash__(self):
+        return hash((self.concepto, self.cantidad, self.categoria))
+
+# __lt__: un gasto es «menor» que otro si su cantidad es menor.
+    def __lt__(self, otra):
+        return self.cantidad < otra.cantidad
+#################################################### MÉTODOS MÁGICOS #########################################################
