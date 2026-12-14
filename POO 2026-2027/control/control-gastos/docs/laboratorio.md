@@ -544,6 +544,21 @@ Por categoría: {'comida': 74.5, 'transporte': 30, 'ocio': 9.5}
 ¿Presupuesto excedido? False
 ```
 
+**Resultado real**
+```python
+(control-gastos) PS C:\Users\AntonioSS\Desktop\Curso de Especializacion en Python\python\POO 2026-2027\control\control-gastos\src\control_gastos> uv run .\main.py
+Presupuesto: 200.00 € | Gastado: 114.00 € | Restante: 86.00 €
+
+Gastos ordenados de menor a mayor:
+ - Cine: 9.50 € (ocio)
+ - Pizza: 12.00 € (comida)
+ - Abono de autobús: 30.00 € (transporte)
+ - Supermercado: 62.50 € (comida)
+
+Mayor gasto: Supermercado: 62.50 € (comida)
+Por categoría: {'comida': 74.5, 'transporte': 30, 'ocio': 9.5}
+¿Presupuesto excedido? False
+
 **Reto:** añade un gasto de `"Viaje"` por 150 € y vuelve a ejecutar. ¿Qué cambia? Después, intenta añadir un gasto con categoría `"banana"`. ¿Dónde salta el error y por qué ahí?
 
 ---
