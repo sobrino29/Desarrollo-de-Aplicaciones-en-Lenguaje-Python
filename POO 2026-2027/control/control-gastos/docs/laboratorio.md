@@ -472,7 +472,25 @@ test_control.py ..................                                              
 ### 🧠 Para pensar
 
 - `mayor_gasto()` es una sola línea gracias a `__lt__`. ¿Qué habría que escribir si `Gasto` no definiera `__lt__`?
+
+    - **Habría que comparar los gastos utilizando directamente su propiedad cantidad, en lugar de comparar los objetos completos **
+    ```python
+        def mayor_gasto(self):
+        # Queremos comprobar si hay elementos dentro de nuestra lista
+        if not self._gastos:
+            return None
+        else:
+            # Devolver el gasto de mayor cantidad
+            return max(self._gastos)
+
+
 - `__iter__` devuelve `iter(self._gastos)` en vez de la lista. ¿Qué ventaja tiene para el encapsulamiento?
+    
+    - **Que no llamas a una propiedad privada, se devuelve un iterador en lugar de exponer directamente la lista interna.**
+    ```python
+        # TODO 7: __iter__
+        def __iter__(self):
+            return iter(self._gastos)
 
 ---
 
