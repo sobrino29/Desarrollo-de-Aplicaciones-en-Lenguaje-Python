@@ -202,6 +202,7 @@ Para comprobar el correcto funcionamiento de la clase `Gasto`, se ejecutan los t
 ```powershell
 uv run pytest -k test_gasto.py
 ```
+
 ### Resultado
 
 Todos los tests de test_gasto.py se han ejecutado correctamente:
@@ -214,6 +215,7 @@ collected 22 items
 
 ============================== 22 passed in 0.18s =============================
 ```
+
 **Resultado final: 22 tests superados, sin errores.**
 
 ## Ejecución de pruebas sin __hash__
@@ -231,11 +233,10 @@ test_gasto.py:76: TypeError
 ==================================================== short test summary info ======================================
 FAILED test_gasto.py::test_gastos_iguales_no_se_duplican_en_un_set - TypeError: cannot use 'control_gastos.gasto.Gasto' as a set element (unhashable type: 'Gasto')
 =============================== 1 failed, 21 passed in 0.25s ======================================================
-(control-gastos) PS C:\Users\AntonioSS\Desktop\Curso de Especializacion en Python\python\POO 2026-2027\control\control-gastos\tests> 
+(control-gastos) PS C:\Users\AntonioSS\Desktop\Curso de Especializacion en Python\python\POO 2026-2027\control\control-gastos\tests>
 ```
 
 **Ha fallado porque en python para poder settear un objeto tiene que ser hashable. Por lo tanto, los métodos mágicos __hash__ y __eq__ se utilizan para gestionar los elementos y evitar duplicados.**
-
 
 - Dos cafés idénticos del mismo día son «iguales» según nuestro diseño. ¿Es razonable? ¿Qué campo añadirías para distinguirlos?
 
@@ -245,7 +246,21 @@ FAILED test_gasto.py::test_gastos_iguales_no_se_duplican_en_un_set - TypeError: 
 
 ## Fase 3 · `ControlGastos` y el estado calculado
 
-**Objetivo:** una clase que contiene gastos y calcula cosas a partir de ellos, sin que nadie pueda hacer trampas.
+**Objetivo:** una clase que contiene gastos y calcula cosas a partir de ellos, sin que nadie pueda hacer trampas.# TODO 5: property de solo lectura 'excedido' (True si restante < 0)
+
+    @property
+
+    def excedido(self) -> bool:
+
+        if self.restante < 0:
+
+            excedido = True
+
+        else:
+
+            excedido = False
+
+        return excedido
 
 ### Paso 1. Los tests
 
@@ -345,8 +360,27 @@ Todos los tests en verde.
 ### 🧠 Para pensar
 
 - `total_gastado` y `restante` **no tienen setter**. ¿Qué regla del dominio protegen así?
+  **Al no tener setter, evitamos que se puedan modificar manualmente los valores calculados, ya que deben depender del presupuesto y de los gastos registrados**
 - La lista `_gastos` se llama con guion bajo. Escribe `control._gastos.append("basura")` en la consola. ¿Lo impide Python? ¿Qué nos dice eso de las convenciones?
-- ¿Por qué `restante` se calcula cada vez en vez de guardarse en un atributo?
+  **El guion bajo indica que un atributo es de uso interno, pero Python no bloquea su acceso, es una convención de encapsulamiento que los programadores deben respetar**
+
+**(control-gastos) PS C:\Users\AntonioSS\Desktop\Curso de Especializacion en Python\python\POO 2026-2027\control\control-gastos\src\control_gastos> uv run .\main.py
+Café: 1.50 € (comida)
+[Gasto('Café', 1.5, 'comida')]
+B: 9.00 € (otros)
+['basura']**
+
+- **¿Por qué `restante` se calcula cada vez en vez de guardarse en un atributo?**
+
+  ```python
+  @property
+  def restante(self) -> float:
+      # Consultamos el presupuesto y el total gastado mediante sus propiedades.
+      resultado = self.presupuesto - self.total_gastado
+      return resultado
+
+  La propiedad `restante` se calcula cada vez que se consulta porque depende del presupuesto y del total gastado, por  eso, devuelve un valor actualizado y evitamos almacenar datos.
+  ```
 
 ---
 
@@ -423,6 +457,17 @@ Implementa en `ControlGastos`:
 ### ✅ Punto de control
 
 `uv run pytest` → todos en verde. Anota cuántos tests tienes: son **la prueba automática de todo lo que has construido**.
+
+**(control-gastos) PS C:\Users\AntonioSS\Desktop\Curso de Especializacion en Python\python\POO 2026-2027\control\control-gastos\tests> uv run pytest test_control.py
+============================= test session starts ================================================================
+platform win32 -- Python 3.14.0rc3, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\AntonioSS\Desktop\Curso de Especializacion en Python\python\POO 2026-2027\control\control-gastos
+configfile: pyproject.toml
+collected 18 items                                                                                                                                                                        
+
+test_control.py ..................                                                                                                                                                  [100%]
+
+======================================== 18 passed in 0.18s ======================================================**
 
 ### 🧠 Para pensar
 

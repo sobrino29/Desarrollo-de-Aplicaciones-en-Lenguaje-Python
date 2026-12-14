@@ -31,7 +31,7 @@ class ControlGastos:
         self._presupuesto = nuevo_presupuesto
 
     # TODO 2: método 'añadir(gasto)': solo acepta objetos Gasto (si no, ValueError)
-    def añadir_gasto(self, nuevo_gasto):
+    def añadir(self, nuevo_gasto):
         if not isinstance(nuevo_gasto, Gasto):
             raise ValueError("Solo se pueden añadir gastos")
         
@@ -62,3 +62,55 @@ class ControlGastos:
         else:
             excedido = False
         return excedido
+
+# FASE 4 ControlGastos también es «de Python»
+
+    # TODO 6: __len__
+    def __len__(self):
+        return len(self._gastos)
+    
+    # TODO 7: __iter__
+    def __iter__(self):
+        return iter(self._gastos)
+
+    # TODO 8: __contains__
+    def __contains__(self, gasto):
+        return gasto in self._gastos
+    
+    # TODO 9: mayor_gasto()
+    # En vez de volver a declararlo el método mágico, lo saco de gasto.py
+        # def __lt__(self, otra):
+        # return self.cantidad < otra.cantidad
+    
+    def mayor_gasto(self):
+        # Queremos comprobar si hay elementos dentro de nuestra lista
+        if not self._gastos:
+            return None
+        else:
+            # Devolver el gasto de mayor cantidad
+            return max(self._gastos)
+            
+    # TODO 10: gastos_por_categoria()
+    def gastos_por_categoria(self):
+        # Inicializo un diccionario vacio 
+        totales = {}
+        
+        # Solo matizaría una cosa: el for no recorre el diccionario, sino la lista de gastos (self._gastos). Y con cada gasto va construyendo el diccionario totales
+        for gastos_individual in self._gastos:
+            # Aprovecho la propiedad definida en gasto.py, ya que utiliza @property para acceder al importe de cada gasto sin acceder directamente al atributo privado _cantidad.
+            
+            # Si la categoría ya existe en el diccionario, recupera su importe acumulado, si no existe, empieza desde la posición 0.
+            cantidad_actual = totales.get(gastos_individual.categoria, 0)
+            
+            # Para guardar o actualizar el valor.
+            totales[gastos_individual.categoria] = cantidad_actual + gastos_individual.cantidad
+        return totales
+        
+
+    # TODO 11: __str__
+    def __str__(self) -> str:
+        return f"Presupuesto: {self.presupuesto:.2f} € | Gastado: {self.total_gastado:.2f} € | Restante: {self.restante:.2f} €"
+        
+    def __repr__(self) -> str:
+        return f"Control({self.presupuesto!r}, {self.total_gastado!r}, {self.restante!r})"
+    
